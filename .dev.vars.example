@@ -1,0 +1,5 @@
+# 复制成 .dev.vars 再填，本地 `pnpm dev` 用。不要提交到 git。
+# Claude API Key：在 https://platform.claude.com/ 的 API Keys 页面创建
+ANTHROPIC_API_KEY=
+# 生成接口的访问码。本地可以留空（留空就不检查）；线上必须设
+ACCESS_CODE=

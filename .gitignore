@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.cloudflare/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.dev.vars.example
+*.log
+.DS_Store
+.secrets*

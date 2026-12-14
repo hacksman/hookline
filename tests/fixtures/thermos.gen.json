@@ -1,0 +1,97 @@
+{
+  "product": "暖暖 316 不锈钢保温杯",
+  "unit": "个",
+  "specs": ["316 不锈钢内胆", "一键弹盖", "可放进车载杯架"],
+  "art": "swatch",
+  "artBadge": "",
+  "tryNote": "",
+  "valueLine": "这个价格里是 316 内胆和一年的热水，拿到手你自己比一比就知道值不值。",
+  "notes": ["保温时长没有给数据，话术里只说“早上装的水中午还是热的”这类感受，别报具体小时数。", "容量和内胆材质开播前拿实物和吊牌确认。"],
+  "anchorName": "官方价",
+  "anchorLabel": "官方旗舰店标价（元）",
+  "skus": [{ "key": "到手价", "name": "直播间", "short": "直播间" }],
+  "usage": { "days": 365, "months": 12, "basis": "一天用一次、用一年" },
+  "fields": [
+    { "key": "新号开播", "type": "check", "label": "直播间新号开播", "group": "perk", "blank": "", "short": "", "placeholder": "", "required": false, "defaultValue": "false", "options": [], "alt": "", "altAlways": false },
+    { "key": "容量", "type": "select", "label": "容量", "group": "detail", "blank": "容量", "short": "容量", "placeholder": "", "required": true, "defaultValue": "", "options": [
+      { "value": "未确认", "label": "未确认（看吊牌）", "unset": true, "phrases": [{ "name": "容量句", "text": "容量刚好，一天喝水不用来回接。" }] },
+      { "value": "350ml", "label": "", "unset": false, "phrases": [{ "name": "容量句", "text": "350ml，放包里不占地方，上班一上午刚好喝完。" }] },
+      { "value": "500ml", "label": "", "unset": false, "phrases": [{ "name": "容量句", "text": "500ml，出门一整天，一杯就够。" }] }
+    ], "alt": "容量句", "altAlways": false }
+  ],
+  "hooks": [
+    { "id": "A", "name": "冬天一口热水", "sell": "保温", "fit": "降温天、早上场", "lever": "痛点共鸣 → 想象喝到热水", "lines": [
+      { "t": "s", "x": "{称呼}，冬天早上出门，是不是特别想喝一口热水？", "when": "", "printTag": "" },
+      { "t": "a", "x": "到了公司水已经凉了的，扣个 1。", "when": "", "printTag": "" },
+      { "t": "d", "x": "拧开杯盖，让镜头看到热气", "when": "", "printTag": "" },
+      { "t": "s", "x": "今天这个杯子，早上装的水，中午打开还是热乎的。", "when": "", "printTag": "" }
+    ] },
+    { "id": "B", "name": "带娃出门", "sell": "一键弹盖", "fit": "周末、宝妈多", "lever": "怕麻烦 → 省心", "lines": [
+      { "t": "s", "x": "带娃出门的{称呼}，一只手抱娃，一只手还得拧杯盖，是不是很狼狈？", "when": "", "printTag": "" },
+      { "t": "d", "x": "单手按一下，杯盖弹开", "when": "", "printTag": "" },
+      { "t": "s", "x": "这个杯子一按就开，一只手就能喝上水。", "when": "", "printTag": "" }
+    ] },
+    { "id": "C", "name": "办公室", "sell": "颜值 + 容量", "fit": "工作日、上班族多", "lever": "身份认同", "lines": [
+      { "t": "s", "x": "放在工位上，好看的杯子，喝水都更勤快。", "when": "", "printTag": "" },
+      { "t": "a", "x": "每天喝水不够八杯的，扣个“喝水”。", "when": "", "printTag": "" }
+    ] }
+  ],
+  "variants": [
+    { "name": "奶白", "color": "#F1EADF", "star": true, "fit": ["办公室", "送人"], "lines": [{ "t": "s", "x": "奶白特别百搭，放在哪都干净。", "when": "", "printTag": "" }] },
+    { "name": "雾蓝", "color": "#9DB4C8", "star": false, "fit": ["男生", "通勤"], "lines": [{ "t": "s", "x": "雾蓝低调，男生女生都能用。", "when": "", "printTag": "" }] },
+    { "name": "樱粉", "color": "#E8B4BC", "star": false, "fit": ["学生党", "送闺蜜"], "lines": [{ "t": "s", "x": "樱粉温柔，送闺蜜不会出错。", "when": "", "printTag": "" }] }
+  ],
+  "stages": [
+    { "id": "s1", "name": "场景带入", "goal": "先说冬天喝不上热水的难受。", "lever": "共鸣 · 想象", "hooks": true, "calc": false, "blocks": [] },
+    { "id": "s2", "name": "价格钩子", "goal": "先报官方价，留悬念。", "lever": "锚定 · 悬念", "hooks": false, "calc": false, "blocks": [
+      { "title": "", "fix": "", "variants": false, "pick": [], "lines": [
+        { "t": "s", "x": "这个杯子官方旗舰店卖 {门店价} 元。", "when": "", "printTag": "" },
+        { "t": "s", "x": "今天是直播间新号开播，福利给足。", "when": "新号开播", "printTag": "属实才说" },
+        { "t": "n", "x": "没有福利理由也没关系，只说今天肯定不是这个价。", "when": "!anyPerk", "printTag": "" }
+      ] }
+    ] },
+    { "id": "s3", "name": "塑品", "goal": "内胆、杯盖、容量，一样一样讲。", "lever": "对比 · 眼见为实", "hooks": false, "calc": false, "blocks": [
+      { "title": "内胆 · 316 不锈钢", "fix": "怕有异味", "variants": false, "pick": [], "lines": [
+        { "t": "d", "x": "打开杯盖，内胆对着镜头", "when": "", "printTag": "" },
+        { "t": "s", "x": "内胆是 316 不锈钢，泡茶、装咖啡，洗干净就没有味道。", "when": "", "printTag": "" }
+      ] },
+      { "title": "容量", "fix": "不够喝 · 太重", "variants": false, "pick": [], "lines": [
+        { "t": "s", "x": "{容量句}", "when": "", "printTag": "" }
+      ] }
+    ] },
+    { "id": "s4", "name": "关注上车", "goal": "串起卖点，引导关注。", "lever": "总结 · 小承诺", "hooks": false, "calc": false, "blocks": [
+      { "title": "", "fix": "", "variants": false, "pick": [], "lines": [
+        { "t": "a", "x": "喜欢的点个关注，我们马上上车！", "when": "", "printTag": "" }
+      ] }
+    ] },
+    { "id": "s5", "name": "过颜色", "goal": "三个颜色对号入座。", "lever": "对号入座", "hooks": false, "calc": false, "blocks": [
+      { "title": "", "fix": "", "variants": false, "pick": [], "lines": [{ "t": "s", "x": "三个颜色，我一个一个过。", "when": "", "printTag": "" }] },
+      { "title": "", "fix": "", "variants": true, "pick": [], "lines": [] },
+      { "title": "选色口诀", "fix": "", "variants": false, "pick": [{ "q": "办公室", "a": "奶白" }, { "q": "男生", "a": "雾蓝" }, { "q": "送闺蜜", "a": "樱粉" }], "lines": [{ "t": "s", "x": "拿不准就选奶白。", "when": "", "printTag": "" }] }
+    ] },
+    { "id": "s6", "name": "算账上车", "goal": "报价、算账、讲保障、上链接。", "lever": "对比 · 化整为零", "hooks": false, "calc": true, "blocks": [
+      { "title": "", "fix": "", "variants": false, "pick": [], "lines": [
+        { "t": "s", "x": "官方价 {门店价} 元，今天直播间{价格句}{算账句}。", "when": "", "printTag": "" },
+        { "t": "s", "x": "算到每一天：{每天句}{奶茶句}。", "when": "", "printTag": "" },
+        { "t": "s", "x": "下单送运费险，不合适退回来，运费不用你出。", "when": "运费险", "printTag": "已开通才说" },
+        { "t": "s", "x": "{发货时效} 小时内发货，{链接号} 号链接，直接拍！", "when": "", "printTag": "" }
+      ] }
+    ] }
+  ],
+  "quick": { "goal": "一分钟讲完。", "lever": "快速成交", "lines": [
+    { "t": "s", "x": "316 内胆、一键弹盖，今天直播间{价格句}{算账句}。", "when": "", "printTag": "" },
+    { "t": "s", "x": "{保障短句}", "when": "运费险 || 七天无理由", "printTag": "已开通才说" }
+  ] },
+  "faq": [
+    { "q": "能装热牛奶吗？", "a": "能装，喝完当天洗干净就行。" },
+    { "q": "多久发货？", "a": "{发货时效} 小时内发货。" },
+    { "q": "能退吗？", "a": "{退换句}" },
+    { "q": "能便宜点吗？", "a": "今天已经是福利价：官方价 {门店价} 元，今天{价格句}。{福利答}" }
+  ],
+  "avoid": [
+    { "bad": "保温 24 小时（没有检测报告）", "good": "早上装的水中午还是热的" },
+    { "bad": "最好的保温杯", "good": "很好用的保温杯" },
+    { "bad": "加我微信", "good": "不说，平台严禁站外交易" }
+  ],
+  "props": ["热水壶（现场倒热水）", "三个颜色各一个"]
+}
