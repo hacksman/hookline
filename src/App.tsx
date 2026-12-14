@@ -5,6 +5,7 @@ import NewScript from './pages/NewScript';
 import PrintView from './pages/PrintView';
 import Workspace from './pages/Workspace';
 import { Link, usePath } from './router';
+import { STATIC } from './site';
 import { loadScript } from './store';
 
 function NotFound({ what }: { what: string }) {
@@ -34,7 +35,7 @@ export default function App() {
 
   let page;
   if (path === '/' || path === '') page = <Library />;
-  else if (path === '/new') page = <NewScript />;
+  else if (path === '/new') page = STATIC ? <NotFound what="这个网址是只读版，不能在线生成话术。要新话术，找发你链接的人，做好后会直接出现在话术库里；别人发来的话术文件，可以在话术库点“导入 JSON”打开。" /> : <NewScript />;
   else if (m && !script) page = <NotFound what="这份话术不在这台设备上。话术只存在当初打开它的浏览器里，可以在那边导出 JSON 再导入。" />;
   else if (m && script && m[2]) return <UIProvider><PrintView key={script.id} script={script} /></UIProvider>;
   else if (m && script) page = <Workspace key={script.id} script={script} />;

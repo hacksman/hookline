@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Script, Variant } from '../../shared/schema';
+import { withBase } from '../site';
 
 /** 有图用图；图片还没放进来或加载失败时，退回线稿 / 色块 */
 function Photo({ src, alt, className, fallback, eager }: { src?: string; alt: string; className: string; fallback: React.ReactNode; eager?: boolean }) {
@@ -7,7 +8,7 @@ function Photo({ src, alt, className, fallback, eager }: { src?: string; alt: st
   if (!src || bad) return <>{fallback}</>;
   return (
     <span className={`${className} photo`}>
-      <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setBad(true)} />
+      <img src={withBase(src)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setBad(true)} />
       <em>示意图</em>
     </span>
   );

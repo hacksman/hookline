@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, usePath } from '../router';
+import { STATIC } from '../site';
 import { HookMark } from './Art';
 
 export function AppBar() {
@@ -14,7 +15,7 @@ export function AppBar() {
         </Link>
         <nav aria-label="主导航">
           <Link to="/" aria-current={path === '/' ? 'page' : undefined}>话术库</Link>
-          <Link to="/new" aria-current={path === '/new' ? 'page' : undefined}>AI 生成</Link>
+          {!STATIC && <Link to="/new" aria-current={path === '/new' ? 'page' : undefined}>AI 生成</Link>}
         </nav>
       </div>
     </div>

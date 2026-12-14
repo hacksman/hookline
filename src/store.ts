@@ -1,6 +1,5 @@
 import { normalizeScript, newId } from '../shared/normalize';
 import type { Script, ScriptState } from '../shared/schema';
-import sample from '../shared/samples/kekafu.json';
 import { allFields, defaultState } from '../shared/standard';
 
 /**
@@ -22,8 +21,11 @@ const LIB = 'hookline:lib:v1';
 const SCRIPT = (id: string) => `hookline:script:${id}`;
 const STATE = (id: string) => `hookline:state:${id}`;
 
+/** shared/samples 下的每个 JSON 都是内置话术：放一个新文件进去、重新发布，大家刷新就能看到 */
+const SAMPLES = import.meta.glob<unknown>('../shared/samples/*.json', { eager: true, import: 'default' });
+
 const BUILTIN: Record<string, Script> = {};
-for (const raw of [sample]) {
+for (const raw of Object.values(SAMPLES)) {
   const { script } = normalizeScript(raw);
   BUILTIN[script.id] = script;
 }

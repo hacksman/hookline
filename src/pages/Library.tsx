@@ -4,6 +4,7 @@ import { colorBg } from '../components/Art';
 import { toneOf } from '../components/StageView';
 import { useDocumentTitle, useUI } from '../components/ui';
 import { Link, navigate } from '../router';
+import { STATIC } from '../site';
 import { download, duplicate, exportBundle, importBundle, isBuiltin, listEntries, loadScript, loadState, removeScript, type Entry } from '../store';
 
 const SOURCE: Record<Entry['source'], string> = { sample: '示例', ai: 'AI 生成', import: '导入', copy: '副本' };
@@ -48,8 +49,8 @@ export default function Library() {
           <h1>一轮讲透，<br /><em>再上车。</em></h1>
           <p className="lead">按你自己的框架写整轮口播：场景开场、价格钩子、塑品、过款式、算账上车。开播前填真实价格自动算账，提词器照着念，违禁词自检，一键出 PDF。</p>
           <div className="mast-acts">
-            <Link to="/new" className="btn pri">AI 生成新话术</Link>
-            <button type="button" className="btn" onClick={() => file.current?.click()}>导入 JSON</button>
+            {!STATIC && <Link to="/new" className="btn pri">AI 生成新话术</Link>}
+            <button type="button" className={STATIC ? 'btn pri' : 'btn'} onClick={() => file.current?.click()}>导入 JSON</button>
             <input ref={file} type="file" accept="application/json,.json" hidden onChange={e => onImport(e.target.files?.[0])} />
           </div>
           <div className="feats">
